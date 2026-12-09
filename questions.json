@@ -1,0 +1,67 @@
+{
+  "name": "Patient safety event classification (AHRQ Common Formats-style)",
+  "description": "Neutral stand-in taxonomy. Replace option keys and descriptions with your organization's own event taxonomy and escalation policy; keep question ids aligned with the gold_<id> columns in your labeled data.",
+  "questions": {
+    "category": {
+      "type": "choice",
+      "instructions": "Which event category best describes this patient safety event report? Choose the category of the event that happened to (or threatened) the patient, not its contributing factors.",
+      "criteria": {
+        "medication": "Medication or other substance event: wrong drug, dose, concentration, route, time or patient; omission; allergy or adverse drug reaction; includes pump programming errors for medications",
+        "device_hit": "Medical device, equipment or health IT event: device malfunction or misuse, alarm failure, EHR or IT issues such as wrong-chart documentation or misrouted results",
+        "fall": "Patient fall: unplanned descent to the floor or another surface, assisted or unassisted, witnessed or patient-reported, including near-falls",
+        "blood_product": "Blood or blood product event: transfusion reaction, wrong unit or patient, labeling, storage or pre-transfusion testing issue",
+        "healthcare_associated_infection": "Healthcare-associated infection: CLABSI, CAUTI, surgical site infection, VAP, C. difficile, MRSA",
+        "perinatal": "Perinatal event affecting the mother, fetus or newborn during labor, delivery, postpartum or the newborn period",
+        "pressure_injury": "Pressure injury of any stage acquired or worsened during care, including medical-device-related pressure injuries",
+        "surgery_anesthesia": "Surgery, procedure or anesthesia event: wrong site, side, patient or procedure; retained object; anesthesia or airway complication",
+        "vte": "Venous thromboembolism (DVT or PE) during care, including VTE after missed or delayed prophylaxis",
+        "other": "Other patient safety event: patient identification, lab specimen, elopement, delay in care or communication, behavioral health or self-harm",
+        "cannot_tell": "The report does not contain enough information to determine the category"
+      }
+    },
+    "event_type": {
+      "type": "choice",
+      "instructions": "What type of patient safety event is this?",
+      "criteria": {
+        "incident": "Incident: the event reached the patient (including omissions and delays in care), whether or not harm occurred",
+        "near_miss": "Near miss: the event was caught or intercepted before it reached the patient",
+        "unsafe_condition": "Unsafe condition: a hazard or circumstance that increases the risk of an event and does not involve an identifiable patient"
+      }
+    },
+    "harm": {
+      "type": "score",
+      "instructions": "What is the highest level of harm to the patient caused by this event? If the event did not reach the patient, answer No harm.",
+      "criteria": [
+        "No harm: no symptoms or injury (at most extra monitoring or observation), or the event did not reach the patient",
+        "Mild harm: minimal temporary symptoms or minor injury needing minor treatment (for example first aid, sutures, steri-strips or a single dose of a medication), with no lasting effect",
+        "Moderate harm: temporary harm needing significant intervention or a higher level of care (for example step-down or ICU transfer, splint or cast, IV rescue therapy, extended stay), with full recovery expected",
+        "Severe harm: severe temporary harm needing surgery or life-sustaining intervention (for example intubation or massive transfusion), or permanent harm",
+        "Death: the event caused or contributed to the patient's death"
+      ]
+    },
+    "serious_reportable": {
+      "type": "noul",
+      "instructions": "Does this event meet serious reportable event or sentinel event criteria? Yes if ANY of: the event caused death, permanent harm or severe temporary harm; a fall resulting in fracture, dislocation, intracranial injury or surgery; wrong site, side, patient or procedure surgery or invasive procedure that was actually performed; an unintended retained foreign object; a stage 3, stage 4 or unstageable pressure injury acquired after admission; a hemolytic or ABO-incompatible transfusion that was given; a suicide or suicide attempt resulting in serious injury; severe maternal morbidity (for example 4 or more units of blood transfused or ICU admission). Near misses and unsafe conditions are never serious reportable events.",
+      "criteria": {
+        "true": "Meets at least one serious reportable or sentinel event criterion",
+        "false": "Meets none of the criteria, or the event did not reach the patient"
+      }
+    },
+    "needs_rca": {
+      "type": "noul",
+      "instructions": "Should this event be escalated to the patient safety team for a formal root cause analysis (RCA)? Yes if: moderate harm or worse; OR it meets serious reportable or sentinel event criteria; OR it involves a wrong patient, wrong site, wrong procedure, an ABO-incompatible blood product or a tenfold (or greater) dosing error, whether or not it reached the patient. No for routine intercepted errors and for events with no or mild harm.",
+      "criteria": {
+        "true": "Escalate for a formal RCA under the policy above",
+        "false": "No formal RCA needed; routine review only"
+      }
+    },
+    "insufficient_info": {
+      "type": "noul",
+      "instructions": "Is this report missing information needed to classify it, such as what actually happened, whether the event reached the patient, or the patient outcome?",
+      "criteria": {
+        "true": "Key facts are missing; the reporter must be contacted before the event can be classified",
+        "false": "The report describes what happened and the outcome well enough to classify it"
+      }
+    }
+  }
+}

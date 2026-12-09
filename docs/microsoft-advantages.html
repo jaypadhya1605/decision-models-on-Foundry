@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Microsoft-Decision-1.1 for patient safety event classification</title>
+<style>
+@page{size:Letter;margin:0.45in}
+:root{--ms:#0078D4;--navy:#003A6C;--ink:#201F1E;--muted:#605E5C;--line:#E1DFDD;--soft:#F3F2F1;--ok:#107C10}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#EDEBE9;font:11px/1.38 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.page{max-width:8.5in;margin:24px auto;background:#fff;padding:0.45in;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+@media print{body{background:#fff}.page{margin:0;padding:0;box-shadow:none;max-width:none}}
+header{border-left:6px solid var(--ms);padding:1px 0 1px 12px}
+h1{font-size:18px;line-height:1.25;margin:0;color:var(--navy)}
+.sub{color:var(--muted);font-size:11px;margin-top:2px}
+h2{font-size:10.5px;margin:12px 0 5px;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0 0 4px}
+.q{color:var(--muted);font-size:10.5px;margin:-2px 0 6px}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bottom div{background:#EFF6FC;border-radius:6px;padding:7px 9px}
+.bottom b{display:block;color:var(--navy);font-size:12px;margin-bottom:1px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:4px 7px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:10.5px;color:var(--muted);font-weight:600}
+th.ms{background:var(--ms);color:#fff}
+td:first-child{font-weight:600;width:17%}
+td:nth-child(2){width:36%;color:#484644}
+td:nth-child(3){background:#F5FAFE}
+.ck{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--ok);color:#fff;font-size:9px;line-height:13px;text-align:center;font-weight:700;margin-right:5px;vertical-align:1px}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.win{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:6px;padding:5px 8px 6px}
+.win .v{font-size:15px;font-weight:700;color:var(--ms);line-height:1.15}
+.win .v span{font-size:10.5px;font-weight:600;color:var(--muted)}
+.win .l{font-size:10px;color:var(--muted);line-height:1.3;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:5px 5px 6px;text-align:center}
+.tile .v{font-size:18px;font-weight:700;color:var(--ms);line-height:1.1}
+.tile .l{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3}
+.next{background:#F1FAF1;border-left:4px solid var(--ok);padding:7px 10px;border-radius:4px}
+footer{margin-top:10px;font-size:9px;color:var(--muted);border-top:1px solid var(--line);padding-top:5px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body><div class="page">
+
+<header>
+<h1>Why Microsoft-Decision-1.1 for patient safety event classification</h1>
+<div class="sub">Where it's ahead of OpenJev, the self-hosted Qwen-based model · Prepared by Microsoft · 1 December 2026</div>
+</header>
+
+<div class="bottom">
+<div><b>No Qwen in the stack</b>Post-trained by Microsoft from Google's open Gemma 4, for teams that need to retire a Qwen dependency.</div>
+<div><b>Generally available, nothing to host</b>A production-ready managed API in Microsoft Foundry. No GPU servers to buy, patch, scale or keep running.</div>
+<div><b>Pay only for events you classify</b>About $0.05 per 1,000 events, versus about $5,100 a month for each always-on H100 node running OpenJev.</div>
+</div>
+
+<h2>Where Microsoft-Decision-1.1 is ahead</h2>
+<table>
+<tr><th></th><th>OpenJev (self-hosted)</th><th class="ms">Microsoft-Decision-1.1</th></tr>
+<tr><td>Status</td><td>Open-weight release</td><td><span class="ck">&#10003;</span><b>Generally available</b> in Microsoft Foundry</td></tr>
+<tr><td>Built on</td><td>Qwen3.5 (a Qwen dependency)</td><td><span class="ck">&#10003;</span>Google Gemma 4, post-trained by Microsoft; no Qwen</td></tr>
+<tr><td>Who runs it</td><td>You: GPU server, model serving, patching, scaling, monitoring, uptime</td><td><span class="ck">&#10003;</span>Microsoft: a managed serverless API, nothing to host</td></tr>
+<tr><td>Licence</td><td>CC BY-NC 4.0 (non-commercial); production likely needs a commercial licence</td><td><span class="ck">&#10003;</span>Microsoft first-party model under your Microsoft agreement</td></tr>
+<tr><td>Security</td><td>Whatever you build around the server</td><td><span class="ck">&#10003;</span>Built in: Entra ID keyless sign-in (managed identity), Azure RBAC, private endpoints, Azure Policy and diagnostic logging</td></tr>
+<tr><td>Cost</td><td>About $5,100 a month per H100 node, busy or idle, before redundancy and staff time</td><td><span class="ck">&#10003;</span>Pay per use: about $0.05 per 1,000 events (output tokens free)</td></tr>
+<tr><td>Independent quality</td><td>Not independently benchmarked; its model card puts it slightly below hosted Jev</td><td><span class="ck">&#10003;</span>Artificial Analysis Decision Index 67.8 vs 66.2 for hosted Jev; better on 14 of 18 metrics, including calibration</td></tr>
+<tr><td>Support</td><td>You carry it; publisher support only with a commercial licence</td><td><span class="ck">&#10003;</span>Microsoft support and a versioned Foundry model lifecycle</td></tr>
+</table>
+
+<h2>Independent benchmark wins</h2>
+<p class="q">Artificial Analysis Decision Index v2.1: <b style="color:var(--ms)">Microsoft-Decision-1.1</b> vs hosted Jev, the closest benchmarked model (OpenJev isn't on the leaderboard). Microsoft is better on 14 of 18 published metrics; these are the eight most relevant to event triage.</p>
+<div class="wins">
+<div class="win"><div class="v">67.8 <span>vs 66.2</span></div><div class="l">Overall Decision Index</div></div>
+<div class="win"><div class="v">0.160 <span>vs 0.187</span></div><div class="l">Calibration, Brier score (lower is better)</div></div>
+<div class="win"><div class="v">48.5 <span>vs 46.6</span></div><div class="l">Accuracy across all decision tasks</div></div>
+<div class="win"><div class="v">58.7 <span>vs 57.5</span></div><div class="l">Document decisions (closest to event triage)</div></div>
+<div class="win"><div class="v">47.5 <span>vs 42.5</span></div><div class="l">Same answer when options are reordered or reworded</div></div>
+<div class="win"><div class="v">38.4 <span>vs 30.0</span></div><div class="l">Declines instead of guessing (HLE non-hallucination rate)</div></div>
+<div class="win"><div class="v">94.4 <span>vs 80.8</span></div><div class="l">Knows when to act, ask or decline (When2Call)</div></div>
+<div class="win"><div class="v">$0.140 <span>vs $0.156</span></div><div class="l">Cost per 1,000 benchmark tasks (lower is better)</div></div>
+</div>
+
+<h2>Seen live on Microsoft's Azure (52 synthetic events, no patient data)</h2>
+<div class="tiles">
+<div class="tile"><div class="v">96%</div><div class="l">of answers match the reference label</div></div>
+<div class="tile"><div class="v">0%</div><div class="l">of answers changed when options were reordered</div></div>
+<div class="tile"><div class="v">85%</div><div class="l">of decisions auto-routed at 0.80 confidence; 253 of 254 correct</div></div>
+<div class="tile"><div class="v">$0.004</div><div class="l">for the whole 52-event run</div></div>
+</div>
+
+<h2>Suggested next step</h2>
+<div class="next">
+A two-week check on your own de-identified, already-reviewed events, inside your Azure tenant. No access to OpenJev is needed: compare Microsoft-Decision-1.1's answers with your reviewers' final labels and with the accuracy you see from OpenJev today.
+</div>
+
+<footer><b>Before using patient data, confirm HIPAA BAA coverage with your Microsoft account team.</b> Sources, retrieved 1 December 2026: Microsoft Learn, "Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry" (learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision) and data, privacy and security for Models sold by Azure; Microsoft's GA announcement, 17 November 2026, for the Gemma 4 base model (commandline.microsoft.com/microsoft-decision-model-ga); Artificial Analysis Decision Index v2.1 (artificialanalysis.ai); Azure Retail Prices API, Standard_NC40ads_H100_v5, East US 2, $6.98 an hour pay as you go; the OpenJev model card on Hugging Face. Benchmarks change, so recheck figures before quoting them. A full side-by-side comparison, including where other models do well, is available on request.</footer>
+</div></body></html>

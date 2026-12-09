@@ -1,0 +1,2 @@
+# Only needed for keyless Microsoft Entra ID auth without the Azure CLI fallback. Everything else is the Python standard library.
+azure-identity>=1.15

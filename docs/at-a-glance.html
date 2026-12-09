@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenJev vs Microsoft-Decision-1.1 at a glance</title>
+<style>
+@page{size:Letter;margin:0.45in}
+:root{--ms:#0078D4;--navy:#003A6C;--ink:#201F1E;--muted:#605E5C;--line:#E1DFDD;--soft:#F3F2F1;--ok:#107C10}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#EDEBE9;font:11px/1.38 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.page{max-width:8.5in;margin:24px auto;background:#fff;padding:0.45in;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+@media print{body{background:#fff}.page{margin:0;padding:0;box-shadow:none;max-width:none}}
+header{border-left:6px solid var(--ms);padding:1px 0 1px 12px}
+h1{font-size:18px;line-height:1.25;margin:0;color:var(--navy)}
+.sub{color:var(--muted);font-size:11px;margin-top:2px}
+h2{font-size:10.5px;margin:11px 0 5px;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0 0 4px}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bottom div{background:#EFF6FC;border-radius:6px;padding:7px 9px}
+.bottom b{display:block;color:var(--navy);font-size:12px;margin-bottom:1px}
+.chips span{display:inline-block;background:var(--soft);border-radius:12px;padding:1px 8px;margin:1px 3px 1px 0;font-weight:600}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:4px 7px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:10.5px;color:var(--muted);font-weight:600}
+th.ms{background:var(--ms);color:#fff}
+td:first-child{font-weight:600;width:17%}
+td:nth-child(2){width:36%;color:#484644}
+td:nth-child(3){background:#F5FAFE}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:5px 5px 6px;text-align:center}
+.tile .v{font-size:18px;font-weight:700;color:var(--ms);line-height:1.1}
+.tile .l{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul{margin:0;padding-left:15px}li{margin:2px 0}
+.next{background:#F1FAF1;border-left:4px solid var(--ok);padding:7px 10px;border-radius:4px}
+footer{margin-top:10px;font-size:9px;color:var(--muted);border-top:1px solid var(--line);padding-top:5px}
+</style>
+</head>
+<body><div class="page">
+
+<header>
+<h1>Patient safety event classification: OpenJev vs Microsoft-Decision-1.1</h1>
+<div class="sub">One-page comparison prepared by Microsoft · 1 December 2026</div>
+</header>
+
+<div class="bottom">
+<div><b>Same job, same request</b>Answers the same six questions through the same System One request OpenJev uses today. Only the URL, model name and sign-in change.</div>
+<div><b>No Qwen in the stack</b>Microsoft-trained from Google's open Gemma 4, for teams that need to retire a Qwen dependency.</div>
+<div><b>Generally available, run by Microsoft</b>Production-ready in Microsoft Foundry. No GPU servers to run, and you pay only for the events you classify.</div>
+</div>
+
+<h2>What the model does</h2>
+<p>It reads each safety event report and answers six questions, each with a confidence score. Answers above a threshold you choose route automatically; the rest go to a reviewer.</p>
+<div class="chips"><span>Category</span><span>Event type</span><span>Harm level</span><span>Serious reportable?</span><span>Needs root-cause analysis?</span><span>Enough information?</span></div>
+
+<h2>Side by side</h2>
+<table>
+<tr><th></th><th>OpenJev (self-hosted)</th><th class="ms">Microsoft-Decision-1.1</th></tr>
+<tr><td>Availability</td><td>Open-weight community model</td><td><b>Generally available</b> in Microsoft Foundry</td></tr>
+<tr><td>Built on</td><td>Qwen3.5 (a Qwen dependency)</td><td>Google Gemma 4, post-trained by Microsoft; no Qwen</td></tr>
+<tr><td>Who runs it</td><td>You: GPU server, serving, patching, scaling, uptime</td><td>Microsoft: a managed API, nothing to host</td></tr>
+<tr><td>Licence</td><td>CC BY-NC 4.0 (non-commercial). Production use likely needs a commercial licence from the publisher</td><td>Microsoft first-party model under your Microsoft agreement</td></tr>
+<tr><td>Security and data</td><td>Whatever you build around the server</td><td>Entra ID sign-in (no keys), Azure RBAC and private endpoints. A US Data Zone deployment keeps processing in the US. Prompts aren't stored in the model or used for training</td></tr>
+<tr><td>Support</td><td>You, plus the publisher if you buy a licence</td><td>Microsoft support and a versioned model lifecycle</td></tr>
+<tr><td>Cost</td><td>About $5,100 a month per H100 node, busy or idle</td><td>Pay per use: about $0.05 per 1,000 events (output tokens free)</td></tr>
+<tr><td>Independent quality</td><td>Not benchmarked; its model card puts it slightly below hosted Jev</td><td>Artificial Analysis Decision Index 67.8 vs 66.2 for hosted Jev; better on 14 of 18 metrics, including calibration</td></tr>
+<tr><td>Switching</td><td>Nothing to switch, but Qwen stays</td><td>Same request and questions; recheck confidence thresholds</td></tr>
+</table>
+
+<h2>Seen live on Microsoft's Azure (52 synthetic events, no patient data)</h2>
+<div class="tiles">
+<div class="tile"><div class="v">96%</div><div class="l">of answers match the reference label</div></div>
+<div class="tile"><div class="v">0%</div><div class="l">of answers changed when options were reordered</div></div>
+<div class="tile"><div class="v">85%</div><div class="l">of decisions auto-routed at 0.80 confidence, 1 error</div></div>
+<div class="tile"><div class="v">1.2 s</div><div class="l">typical time per event (all six answers)</div></div>
+<div class="tile"><div class="v">$0.004</div><div class="l">for the whole 52-event run</div></div>
+</div>
+
+<div class="two">
+<div><h2>Honest notes</h2><ul>
+<li>Hosted Jev is faster (92 vs 123 ms per benchmark task) and wins 4 of the 18 metrics. Microsoft-Decision-1.1 isn't #1 on the whole leaderboard.</li>
+<li>The live run used synthetic events and had one confident miss: a serious event answered "not reportable" at 0.97 confidence. Validate on your own events.</li>
+<li>Decision models return probabilities, not explanations. Keep a reviewer for low-confidence answers and severe events.</li>
+<li>Confirm HIPAA BAA coverage with your Microsoft account team before using patient data.</li>
+</ul></div>
+<div><h2>Suggested next step</h2><div class="next">
+A two-week check on your own de-identified, already-reviewed events, run inside your Azure tenant. Nothing leaves your environment and no access to OpenJev is needed: compare Microsoft's answers with your reviewers' final classifications and with the accuracy you already see from OpenJev.
+</div></div>
+</div>
+
+<footer>Sources, retrieved 1 December 2026: Microsoft Learn, "Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry" (learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision) and data, privacy and security for Models sold by Azure; Microsoft's GA announcement, 17 November 2026, for the Gemma 4 base model (commandline.microsoft.com/microsoft-decision-model-ga); Artificial Analysis Decision Index v2.1 (artificialanalysis.ai); Azure Retail Prices API, Standard_NC40ads_H100_v5, East US 2, $6.98 an hour pay as you go; the OpenJev model card on Hugging Face. Benchmarks change, so recheck figures before quoting them.</footer>
+</div></body></html>
