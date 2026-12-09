@@ -264,7 +264,7 @@ A 15-minute run of show using the deck. Read the speaker notes aloud; they match
 |---|---|---|---|
 | Opener | **PSE-010**: heparin pump programmed at 10 times the ordered rate, cardiac ICU | 6 of 6 right, every answer at least 98% sure, all auto-routed, about 1.5 s, $0.00005 | "One call, six answers, each with a confidence." |
 | The bar | **PSE-040**: blood culture lost in the pneumatic tube | Bar at 0.80: 6 auto-routed. Bar at 0.95: 3 auto-routed, 3 to a reviewer. Answers unchanged | "You choose how cautious to be. Only the routing changes." |
-| Safety net | **PSE-017**: glucose result charted to the wrong patient | Root-cause analysis leaned "No" at 79.5%, below the 0.80 bar, so a reviewer gets it | "No model is perfect; the bar catches the miss." |
+| Safety net | **PSE-017**: glucose result charted to the wrong patient | Its one miss, root-cause analysis "No", is also its least confident answer: 79.5% in the recorded run, 80.4% live later. Drag the bar to 0.85 and only that answer goes to a reviewer | "No model is perfect; its one miss is the answer it was least sure of, and the bar catches it." |
 | Messy input | **PSE-052**: 192-word overnight shift summary | 6 of 6 right, all auto-routed | "Real reports are long and messy; it still finds the event." |
 
 ![Moving the bar from 0.80 to 0.95 on one event: three answers move to a reviewer and none of the answers change.](docs/images/slider.gif)
@@ -281,6 +281,7 @@ A 15-minute run of show using the deck. Read the speaker notes aloud; they match
 ### Presenter tips
 
 - **Warm up first.** The first call after idle can take 7 to 14 seconds; warm calls take about a second. Classify one event before the audience joins.
+- **Rehearse your picks the same day.** Live confidences can shift by a point or two between days, so don't build a story on an answer that sits right at the bar.
 - **Choose events with care.** Skip PSE-013 (a death) and PSE-041 (self-harm) in a live session. Show PSE-024, the one confident miss (serious and reportable answered "No" at 0.97), only if asked about errors, and own it.
 - **Mind the endpoint panel.** The *Same request, different endpoint* panel shows your endpoint URL. Use a neutrally named resource, or don't scroll there while sharing your screen.
 - **Tailor the picks.** Clinical leaders: PSE-002 or PSE-026 (postpartum hemorrhage, 6 of 6). Technical teams: Shuffle, the request body and the endpoint swap.
